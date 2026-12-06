@@ -5,6 +5,7 @@ name: ci
 # packing run on self-hosted test machines and report as commit statuses (`matrix/*`).
 # Runs on pushes to main, on ci-check/* branches (the release commit is checked there before it is tagged)
 # and on pull requests.
+# The linux-arm64 jobs run on main, pull requests and manual runs; ci-check/** pushes skip them.
 on:
   push:
     branches: [main, 'ci-check/**']
@@ -39,6 +40,7 @@ jobs:
   linux-arm64:
     # No self-hosted arm64 machine exists, so this platform stays on GitHub Actions.
     runs-on: ubuntu-24.04-arm
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
     defaults:
       run:
         shell: bash
