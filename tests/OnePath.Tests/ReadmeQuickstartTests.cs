@@ -6,14 +6,14 @@ using System.Text.RegularExpressions;
 using RecursiveAI.OneMath;
 using Xunit;
 
-// The README snippets are what a user writes, so they omit the optional cancellation token that xUnit1051 asks tests to pass.
+// The quick start snippets are what a user writes, so they omit the optional cancellation token that xUnit1051 asks tests to pass.
 #pragma warning disable xUnit1051
 
 namespace RecursiveAI.OnePath.Tests;
 
 /// <summary>
-/// Runs the README quickstart. Each snippet sits between <c>// quickstart: name</c> and <c>// end quickstart</c> markers;
-/// <see cref="Readme_snippets_match_these_tests"/> checks that the README shows exactly the code that runs here.
+/// Runs the quick start in docs/quickstart.md. Each snippet sits between <c>// quickstart: name</c> and <c>// end quickstart</c> markers;
+/// <see cref="Readme_snippets_match_these_tests"/> checks that the page shows exactly the code that runs here.
 /// </summary>
 public class ReadmeQuickstartTests
 {
@@ -193,7 +193,7 @@ public class ReadmeQuickstartTests
     [Fact]
     public void Readme_snippets_match_these_tests()
     {
-        string readme = Resource("README.md");
+        string readme = Resource("quickstart.md");
         string source = Resource("ReadmeQuickstartTests.cs");
         var blocks = Regex.Matches(readme, "```csharp\\r?\\n// quickstart: (?<name>[\\w-]+)\\r?\\n(?<code>.*?)```", RegexOptions.Singleline);
         Assert.Equal(10, blocks.Count);
@@ -201,7 +201,7 @@ public class ReadmeQuickstartTests
         {
             string name = block.Groups["name"].Value;
             Match region = Regex.Match(source, "// quickstart: " + Regex.Escape(name) + @"\r?\n(?<code>.*?)// end quickstart", RegexOptions.Singleline);
-            Assert.True(region.Success, "no test runs the README snippet '" + name + "'");
+            Assert.True(region.Success, "no test runs the quick start snippet '" + name + "'");
             Assert.Equal(Normalize(block.Groups["code"].Value), Normalize(region.Groups["code"].Value));
         }
     }

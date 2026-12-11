@@ -2,8 +2,9 @@
 
 The documents here are normative: where a paper leaves a choice open (tie-breaks, open-list order, rounding, byte layouts,
 budget units, preset values) the choice is written down so that a port to another language can reproduce the same bits from
-the text alone. API reference is in the XML documentation that ships with the package; the [README](../README.md) has the
-quickstart and the speed table.
+the text alone. API reference is in the XML documentation that ships with the package. Start with the
+[quick start](quickstart.md); the [speed table](performance.md), the [determinism promise](determinism.md) and
+[building from source](building.md) have their own pages.
 
 The library has three tiers, each built on the one below:
 
