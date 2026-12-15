@@ -1,5 +1,7 @@
 # OnePath
 
+[Website](https://recursiveai.org/onepath/) · [Docs](https://recursiveai.org/onepath/docs/) · [Cookbook](https://recursiveai.org/onepath/cookbook/)
+
 **Pathfinding and navigation for .NET: grids, graphs, navigation meshes and
 crowds in one pure C# package, faster than the native C++ references (Recast,
 Detour, Warthog) on most benchmarks, with results that are bit-identical on every
